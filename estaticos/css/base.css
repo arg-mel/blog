@@ -48,3 +48,8 @@ header h1 a {
 .post-entry h2 a:hover {
     color: red;
 }
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

@@ -1,8 +1,14 @@
 {% extends 'base.html' %}
 
-
 {% block contenido %}
 <div class="post-entry">
     <h1>{{ publicacion.titulo }}</h1>
-    <p>{{ publicacion.contenido }}</p>
-{% endblock contenido%}
+    <p>Autor: <strong>{{ publicacion.autor }}</strong></p>
+    <p>{{ publicacion.contenido|linebreaksbr }}</p>
+</div>
+<p>
+    <a href="{% url 'edicion_publicacion' publicacion.pk %}">Editar Publicación del Blog</a> |
+    <a href="{% url 'eliminacion_publicacion' publicacion.pk %}">Eliminar Publicación del Blog</a>
+</p>
+<p><a href="{% url 'inicio' %}">← Volver al inicio</a></p>
+{% endblock contenido %}

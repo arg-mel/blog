@@ -5,16 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog en Django</title>
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 <body>
     <header>
-        <h1><a href="{% url 'inicio' %}">Blog en Django</a></h1>
+        <div class="nav-left">
+        <h1><a href="{% url 'inicio' %}" class="marca">
+            <img src="{% static 'img/logo.svg' %}" alt="" width="36" height="36">
+            Blog en Django</a></h1>
+        </div>
+        <div class="nav-right">
+            <a href="{% url 'nueva_publicacion' %}"> + Nueva Publicación en el Blog</a>
+        </div>
     </header>
+    
     <div>
+        {% if user.is_authenticated %}
+        
+        <p>Hola {{ user.username }}</p>
+        <form action="{% url 'logout' %}" method="post">{% csrf_token %}
+            <button type="submit">Salir</button>
+        </form>
+        {% else %}
+        <p>No ha ingresado, <a href="{% url 'login' %}">acceder</a></p>
+        {% endif %}
         {% block contenido %}
         {% endblock contenido %}
     </div>
+    <footer>
+        <p>Blog en Django · Hecho por Melanie Argumedo · 2026</p>
+    </footer>
 </body>
 </html>
 
