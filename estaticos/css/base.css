@@ -53,3 +53,12 @@ header h1 a {
     align-items: center;
     gap: 12px;
 }
+
+footer {
+    border-top: 1px solid #999;
+    margin-top: 3rem;
+    padding: 1rem 0;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
