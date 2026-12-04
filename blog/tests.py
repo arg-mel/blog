@@ -51,8 +51,25 @@ class PruebasBlog(TestCase):
             'autor': self.user.id,
         })
         self.assertEqual(respuesta.status_code, 302)
-        self.assertEqual(Publicacion.objects.last().titulo, 'Nuevo titulo')
-        self.assertEqual(Publicacion.objects.last().contenido, 'Nuevo contenido')
+        publicacion = Publicacion.objects.get(titulo='Nuevo titulo')
+        self.assertRedirects(respuesta, publicacion.get_absolute_url())
+        self.assertEqual(publicacion.contenido, 'Nuevo contenido')
+
+    def test_vista_creacion_publicacion_sin_titulo(self):
+        respuesta = self.client.post(reverse('nueva_publicacion'), {
+            'titulo': '',
+            'contenido': 'Nuevo contenido',
+            'autor': self.user.id,
+        })
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, 'Este campo es obligatorio.')
+        self.assertEqual(Publicacion.objects.count(), 1)
+
+    def test_formulario_creacion_muestra_ayuda(self):
+        respuesta = self.client.get(reverse('nueva_publicacion'))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, 'csrfmiddlewaretoken')
+        self.assertContains(respuesta, 'Máximo 200 caracteres.')
 
     def test_vista_edicion_publicacion(self):
         respuesta = self.client.post(
@@ -60,7 +77,6 @@ class PruebasBlog(TestCase):
             {
                 'titulo': 'Titulo actualizado',
                 'contenido': 'Texto actualizado',
-                'autor': self.user.id,
             },
         )
         self.assertEqual(respuesta.status_code, 302)
@@ -72,8 +88,23 @@ class PruebasBlog(TestCase):
         respuesta = self.client.post(
             reverse('eliminacion_publicacion', kwargs={'pk': self.publicacion.pk}),
         )
-        self.assertEqual(respuesta.status_code, 302)
+        self.assertRedirects(respuesta, reverse('inicio'))
         self.assertFalse(Publicacion.objects.filter(pk=self.publicacion.pk).exists())
+
+    def test_vista_eliminar_publicacion_get_no_borra(self):
+        respuesta = self.client.get(
+            reverse('eliminacion_publicacion', kwargs={'pk': self.publicacion.pk}),
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, 'Seguro que quieres eliminar')
+        self.assertTrue(Publicacion.objects.filter(pk=self.publicacion.pk).exists())
+
+    def test_enlace_editar_en_inicio(self):
+        respuesta = self.client.get(reverse('inicio'))
+        self.assertContains(
+            respuesta,
+            reverse('edicion_publicacion', kwargs={'pk': self.publicacion.pk}),
+        )
 
     def test_enlace_volver_al_inicio(self):
         respuesta = self.client.get(reverse('detalle_publicacion', kwargs={'pk': self.publicacion.pk}))

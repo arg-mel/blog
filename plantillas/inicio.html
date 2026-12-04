@@ -7,6 +7,7 @@
     <h2><a href="{{ publicacion.get_absolute_url }}">{{ publicacion.titulo }} </a></h2>
     <p>Autor: <strong>{{ publicacion.autor }}</strong></p>
     <p>{{ publicacion.contenido }}</p>
+    <p><a href="{% url 'edicion_publicacion' publicacion.pk %}">Editar</a></p>
 </div>
 {% endfor %}
 {% endblock contenido %}

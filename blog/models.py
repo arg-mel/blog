@@ -3,7 +3,7 @@ from django.urls import reverse
 
 # Create your models here.
 class Publicacion(models.Model):
-    titulo = models.CharField(max_length=200)
+    titulo = models.CharField(max_length=200, help_text='Máximo 200 caracteres.')
     autor = models.ForeignKey(
         'auth.User', 
         on_delete=models.CASCADE)

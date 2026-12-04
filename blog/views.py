@@ -24,7 +24,6 @@ class VistaListaBlog(ListView):
 class VistaDetalleBlog(DetailView):
     model = Publicacion
     template_name = 'detalle_publicacion.html'
-    fields = ['titulo', 'autor', 'contenido']
 
 
 class VistaCreacionBlog(CreateView):
@@ -35,7 +34,7 @@ class VistaCreacionBlog(CreateView):
 class VistaEdicionBlog(UpdateView):
     model = Publicacion
     template_name = 'edicion_publicacion.html'
-    fields = ['titulo', 'autor', 'contenido']
+    fields = ['titulo', 'contenido']  # el autor no cambia al editar
 
 class VistaEliminacionBlog(DeleteView):
     model = Publicacion

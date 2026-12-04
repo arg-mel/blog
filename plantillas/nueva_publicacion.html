@@ -2,10 +2,29 @@
 
 {% block contenido %}
 <h1>Nueva Publicación</h1>
-<form action="" method="post">{% csrf_token %}
-    {{ form }}
-    <input type="submit" value="Guardar">
+<form action="" method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <p>
+        {{ form.titulo.label_tag }}
+        {{ form.titulo.errors }}
+        {{ form.titulo }}
+        <span class="helptext">{{ form.titulo.help_text }}</span>
+    </p>
+
+    <p>
+        {{ form.autor.label_tag }}
+        {{ form.autor.errors }}
+        {{ form.autor }}
+    </p>
+
+    <p>
+        {{ form.contenido.label_tag }}
+        {{ form.contenido.errors }}
+        {{ form.contenido }}
+    </p>
+
+    <button type="submit" class="boton">Guardar</button>
 </form>
 {% endblock contenido %}
-
-

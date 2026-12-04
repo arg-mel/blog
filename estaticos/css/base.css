@@ -62,3 +62,57 @@ footer {
     color: #666;
     font-size: 14px;
 }
+
+/* Formularios */
+.formulario {
+    max-width: 600px;
+}
+
+.formulario p {
+    margin-bottom: 1rem;
+}
+
+.formulario label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.helptext {
+    display: block;
+    color: #666;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.errorlist {
+    color: #b91c1c;
+    margin: 0 0 4px;
+    padding-left: 20px;
+}
+
+.boton {
+    background: #24467b;
+    color: #ffffff;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 20px;
+    margin-right: 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.boton-peligro {
+    background: #b91c1c;
+}
