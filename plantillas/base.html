@@ -16,24 +16,25 @@
             <img src="{% static 'img/logo.svg' %}" alt="" width="36" height="36">
             Blog en Django</a></h1>
         </div>
-        <div class="nav-right">
-            <a href="{% url 'nueva_publicacion' %}"> + Nueva Publicación en el Blog</a>
-        </div>
+        <nav class="nav-right">
+            {% if user.is_authenticated %}
+            <span>Hola, {{ user.username }}</span>
+            <a href="{% url 'nueva_publicacion' %}">+ Nueva Publicación</a>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="enlace">Cerrar sesión</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+            <a href="{% url 'registro' %}">Registrarse</a>
+            {% endif %}
+        </nav>
     </header>
     
-    <div>
-        {% if user.is_authenticated %}
-        
-        <p>Hola {{ user.username }}</p>
-        <form action="{% url 'logout' %}" method="post">{% csrf_token %}
-            <button type="submit">Salir</button>
-        </form>
-        {% else %}
-        <p>No ha ingresado, <a href="{% url 'login' %}">acceder</a></p>
-        {% endif %}
+    <main>
         {% block contenido %}
         {% endblock contenido %}
-    </div>
+    </main>
     <footer>
         <p>Blog en Django · Hecho por Melanie Argumedo · 2026</p>
     </footer>

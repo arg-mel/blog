@@ -10,6 +10,7 @@
  #   publicacion = get_object_or_404(Publicacion, pk=pk)
   #  return render(request, 'detalle_publicacion.html', {'publicaciones': publicacion})
 
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
@@ -26,17 +27,22 @@ class VistaDetalleBlog(DetailView):
     template_name = 'detalle_publicacion.html'
 
 
-class VistaCreacionBlog(CreateView):
+class VistaCreacionBlog(LoginRequiredMixin, CreateView):
     model = Publicacion
     template_name = 'nueva_publicacion.html'
-    fields = ['titulo', 'autor', 'contenido']
+    fields = ['titulo', 'contenido']
 
-class VistaEdicionBlog(UpdateView):
+    def form_valid(self, form):
+        # El autor es el usuario con sesión, no se elige en el formulario
+        form.instance.autor = self.request.user
+        return super().form_valid(form)
+
+class VistaEdicionBlog(LoginRequiredMixin, UpdateView):
     model = Publicacion
     template_name = 'edicion_publicacion.html'
     fields = ['titulo', 'contenido']  # el autor no cambia al editar
 
-class VistaEliminacionBlog(DeleteView):
+class VistaEliminacionBlog(LoginRequiredMixin, DeleteView):
     model = Publicacion
     template_name = 'eliminar_publicacion.html'
     success_url = reverse_lazy('inicio')

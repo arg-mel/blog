@@ -116,3 +116,43 @@ footer {
 .boton-peligro {
     background: #b91c1c;
 }
+
+/* Cuentas de usuario */
+.nav-right {
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-right form {
+    margin: 0;
+}
+
+.enlace {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: blue;
+    text-decoration: underline;
+    font: inherit;
+    cursor: pointer;
+}
+
+.formulario > div {
+    margin-bottom: 16px;
+}
+
+.helptext ul {
+    margin: 4px 0 0;
+    padding-left: 20px;
+}
+
+.aviso {
+    background: #f1f5f9;
+    border-left: 4px solid #24467b;
+    padding: 12px 16px;
+}
+
+.acciones .boton {
+    display: inline-block;
+    text-decoration: none;
+}

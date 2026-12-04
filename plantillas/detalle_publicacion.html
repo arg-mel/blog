@@ -6,9 +6,11 @@
     <p>Autor: <strong>{{ publicacion.autor }}</strong></p>
     <p>{{ publicacion.contenido|linebreaksbr }}</p>
 </div>
-<p>
-    <a href="{% url 'edicion_publicacion' publicacion.pk %}">Editar Publicación del Blog</a> |
-    <a href="{% url 'eliminacion_publicacion' publicacion.pk %}">Eliminar Publicación del Blog</a>
+{% if user == publicacion.autor %}
+<p class="acciones">
+    <a href="{% url 'edicion_publicacion' publicacion.pk %}" class="boton">Editar</a>
+    <a href="{% url 'eliminacion_publicacion' publicacion.pk %}" class="boton boton-peligro">Eliminar</a>
 </p>
+{% endif %}
 <p><a href="{% url 'inicio' %}">← Volver al inicio</a></p>
 {% endblock contenido %}
